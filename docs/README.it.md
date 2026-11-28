@@ -11,6 +11,7 @@ Scrivi il nome di un anime e AnimeStage ci costruisce attorno tutto il desktop: 
 
 - **Qualsiasi anime** – ricerca tramite AniList; titolo, banner e personaggi (con l'età) arrivano da soli.
 - **Sfondi che cambiano** – nuove immagini da Konachan ogni 2 ore (regolabile), in base a personaggio, filtro e atmosfera. Tieni le preferite, scarta quelle che non ti piacciono.
+- **Più schermi** – ogni schermo riceve il suo sfondo del tuo anime (gli schermi in verticale preferiscono immagini verticali). Preferisci la stessa immagine ovunque? Cambialo in **Centro di controllo → Sfondo → Più schermi**.
 - **I colori seguono lo sfondo** – da ogni nuova immagine vengono presi i colori d'accento per Plasma, le decorazioni delle finestre, le icone delle cartelle (Papirus), il terminale, Firefox e VS Code.
 - **Pannello in stile anime** – menu di avvio con personaggio, barra delle applicazioni con i titoli delle finestre come su Windows, lettore musicale, anelli CPU/RAM/GPU e calendario.
 - **Terminale** – kitty o Konsole nei colori del tema, un saluto con un'immagine sempre nuova e le informazioni di sistema, prompt Starship e, se vuoi, un'immagine come sfondo.
@@ -124,6 +125,7 @@ animestage search frieren            # cerca su AniList
 animestage anime 154587 --apply      # usa un anime
 animestage wall next | fav | ban     # sfondo successivo, tieni tra i preferiti, non mostrare più
 animestage set wallswitch.minutes 60 # intervallo di cambio
+animestage wall screens each|same   # un'immagine per schermo o la stessa ovunque
 animestage themed new terminal --tags "night, city"   # ricerca libera per lo sfondo del terminale
 animestage source check              # i siti di immagini rispondono?
 animestage status

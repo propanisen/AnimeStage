@@ -11,6 +11,7 @@ Du gibst einen Anime ein, und AnimeStage gestaltet den ganzen Desktop passend da
 
 - **Beliebiger Anime:** Du suchst deinen Anime über AniList. Titel, Banner und Figuren samt Alter holt AnimeStage automatisch.
 - **Wechselnde Hintergründe:** Alle zwei Stunden (einstellbar) kommt ein neues Bild von Konachan, passend zu Figur, Filter und Stimmung. Bilder, die dir gefallen, speicherst du als Favoriten; alle anderen kannst du aussortieren.
+- **Mehrere Bildschirme:** Jeder Bildschirm bekommt sein eigenes Bild aus deinem Anime, hochkant gedrehte Bildschirme bevorzugt im Hochformat. Wenn du lieber überall dasselbe Bild möchtest, stellst du das unter **Kontrollzentrum → Hintergrund → Mehrere Bildschirme** um.
 - **Farben passend zum Hintergrund:** AnimeStage übernimmt die Farben jedes neuen Bildes für Plasma, Fensterrahmen, Ordnersymbole (Papirus), Terminal, Firefox und VS Code.
 - **Panel im Anime-Stil:** Dazu gehören ein Startmenü mit Figur, eine Taskleiste mit Fensternamen wie bei Windows, ein Musikplayer, Auslastungsringe für CPU, RAM und GPU sowie ein Kalender.
 - **Terminal:** kitty oder Konsole erscheinen in den Theme-Farben, mit einer Begrüßung samt Bild und Systeminfos, einem Starship-Prompt und auf Wunsch einem Hintergrundbild.
@@ -124,6 +125,7 @@ animestage search frieren            # auf AniList suchen
 animestage anime 154587 --apply      # Anime übernehmen
 animestage wall next | fav | ban     # nächster Hintergrund, als Favorit speichern, nie wieder zeigen
 animestage set wallswitch.minutes 60 # Wechselintervall in Minuten
+animestage wall screens each|same   # eigenes Bild pro Bildschirm oder überall dasselbe
 animestage themed new terminal --tags "night, city"   # eigene Suche für den Terminal-Hintergrund
 animestage source check              # prüfen, ob die Bildquellen erreichbar sind
 animestage status

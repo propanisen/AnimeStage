@@ -11,6 +11,7 @@ Typ een anime in en AnimeStage bouwt het hele bureaublad eromheen: wisselende ac
 
 - **Elke anime** – zoeken via AniList; titel, banner en personages (met leeftijd) worden vanzelf opgehaald.
 - **Wisselende achtergronden** – elke 2 uur (instelbaar) nieuwe afbeeldingen van Konachan, passend bij personage, filter en sfeer. Bewaar je favorieten en zet de rest weg.
+- **Meerdere schermen** – elk scherm krijgt een eigen achtergrond uit je anime (staande schermen bij voorkeur staande afbeeldingen). Liever overal dezelfde afbeelding? Dat wijzig je in **Controlecentrum → Achtergrond → Meerdere schermen**.
 - **Kleuren volgen de achtergrond** – uit elke nieuwe afbeelding worden de accentkleuren gehaald voor Plasma, vensterdecoraties, mappictogrammen (Papirus), terminal, Firefox en VS Code.
 - **Paneel in anime-stijl** – startmenu met personage, taakbalk met venstertitels zoals in Windows, muziekspeler, CPU/RAM/GPU-ringen en een agenda.
 - **Terminal** – kitty of Konsole in de themakleuren, een begroeting met een verse afbeelding en systeeminfo, een Starship-prompt en desgewenst een afbeelding als achtergrond.
@@ -124,6 +125,7 @@ animestage search frieren            # zoeken op AniList
 animestage anime 154587 --apply      # een anime gebruiken
 animestage wall next | fav | ban     # volgende achtergrond, als favoriet bewaren, nooit meer tonen
 animestage set wallswitch.minutes 60 # wisselinterval
+animestage wall screens each|same   # eigen afbeelding per scherm of overal dezelfde
 animestage themed new terminal --tags "night, city"   # eigen zoekopdracht voor de terminalachtergrond
 animestage source check              # zijn de afbeeldingssites bereikbaar?
 animestage status

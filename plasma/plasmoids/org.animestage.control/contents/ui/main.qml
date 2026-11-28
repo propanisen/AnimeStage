@@ -60,7 +60,7 @@ PlasmoidItem {
         const a = args[0], b = args[1] || "";
         return a === "anime" || a === "gender" || a === "cuts" || a === "fetch-defaults"
             || (a === "source" && b === "set") || (a === "update" && b === "install")
-            || (a === "wall" && (b === "next" || b === "ban" || b === "on"));
+            || (a === "wall" && (b === "next" || b === "ban" || b === "on" || b === "screens"));
     }
 
     function refreshImages() { vc.run(["images", "--json"], "cc-list"); }
@@ -987,6 +987,27 @@ PlasmoidItem {
                             }
 
                             // ---- mode
+                            SectionTitle { text: vc.tr("Mehrere Bildschirme") }
+                            RowLayout {
+                                spacing: win.u * 0.6
+                                QQC2.ComboBox {
+                                    textRole: "text"; valueRole: "value"
+                                    Layout.preferredWidth: win.u * 18
+                                    model: [{ text: vc.tr("Jeder Bildschirm ein eigenes Bild"), value: "each" },
+                                            { text: vc.tr("Überall dasselbe Bild"), value: "same" }]
+                                    currentIndex: indexOfValue(vc.opt("wallswitch.screens", "each"))
+                                    enabled: !root.busy
+                                    onActivated: root.cli(["wall", "screens", currentValue], vc.tr("Hintergründe werden verteilt"))
+                                }
+                                Stage.StageText {
+                                    stage: vc
+                                    text: vc.tr("Erkannte Bildschirme: %1", [root.wall.screenCount || 1])
+                                    color: vc.muted
+                                    font.pixelSize: win.u * 0.75
+                                }
+                            }
+                            Hint { text: vc.tr("Jeder Bildschirm bekommt sein eigenes Bild aus deinem Anime, hochkant gedrehte Bildschirme bevorzugt Hochformat. Farben, Sperr- und Anmeldebildschirm richten sich nach dem Hauptbildschirm.") }
+
                             SectionTitle { text: vc.tr("Modus") }
                             RowLayout {
                                 spacing: win.u * 0.4

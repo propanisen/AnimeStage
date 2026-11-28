@@ -11,6 +11,7 @@
 
 - **どのアニメでも**：AniList で検索すると、タイトル・バナー・キャラクター（年齢つき）を自動で取得します。
 - **切り替わる壁紙**：2時間ごと（変更可）に Konachan から新しい画像を取得。キャラクター・フィルター・雰囲気で選べます。気に入った画像はお気に入りに、合わない画像は除外できます。
+- **複数の画面**：画面ごとにアニメの別の壁紙を表示します（縦向きの画面には縦長の画像を優先）。すべて同じ画像にしたい場合は、**コントロールセンター → 壁紙 → 複数の画面** で切り替えられます。
 - **色が壁紙に合わせて変わる**：新しい画像ごとにアクセントカラーを取り出し、Plasma、ウィンドウ装飾、フォルダーアイコン（Papirus）、ターミナル、Firefox、VS Code に反映します。
 - **アニメ風のパネル**：キャラクター入りのスタートメニュー、Windows のようにウィンドウ名が出るタスクバー、音楽プレーヤー、CPU／RAM／GPU のリング、カレンダー。
 - **ターミナル**：テーマカラーの kitty または Konsole、新しい画像とシステム情報が出るあいさつ、Starship のプロンプト、背景画像も設定できます。
@@ -124,6 +125,7 @@ animestage search frieren            # AniList で検索
 animestage anime 154587 --apply      # このアニメを使う
 animestage wall next | fav | ban     # 次の壁紙／お気に入りに保存／もう表示しない
 animestage set wallswitch.minutes 60 # 切り替え間隔
+animestage wall screens each|same   # 画面ごとに別の画像／すべて同じ画像
 animestage themed new terminal --tags "night, city"   # ターミナル背景を自分で検索
 animestage source check              # 画像サイトにつながるか確認
 animestage status

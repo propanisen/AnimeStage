@@ -11,6 +11,7 @@ Type in an anime – AnimeStage builds the whole desktop around it: rotating wal
 
 - **Pick any anime** – search via AniList; title, banner and characters (with age) are loaded automatically.
 - **Wallpapers that rotate** – new images from Konachan every 2 hours (adjustable), per character, filter and mood. Save favorites or ban images.
+- **Multiple screens** – every screen gets its own wallpaper from your anime (screens rotated to portrait prefer portrait images). Prefer the same image everywhere? Switch it in **Control Center → Wallpaper → Multiple screens**.
 - **Colors follow the wallpaper** – accent colors are taken from every new image and applied to Plasma, window decorations, icons (Papirus folders), terminal, Firefox and VS Code.
 - **Anime-style panel** – start menu with a character cutout, a Windows-like taskbar with window titles, music player, CPU/RAM/GPU rings and a calendar.
 - **Terminal** – kitty or Konsole in theme colors, a greeting with a fresh image + system info, Starship prompt, and an optional image as terminal background.
@@ -124,6 +125,7 @@ animestage search frieren            # AniList search
 animestage anime 154587 --apply      # use an anime
 animestage wall next | fav | ban     # next wallpaper, save as favorite, never show again
 animestage set wallswitch.minutes 60 # rotation interval
+animestage wall screens each|same   # own image per screen or the same everywhere
 animestage themed new terminal --tags "night, city"   # custom search for the terminal background
 animestage source check              # are the image sites reachable?
 animestage status

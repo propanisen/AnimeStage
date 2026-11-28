@@ -2341,7 +2341,8 @@ KONACHAN_STRICT = {
 
 def wall_defaults():
     return {"enabled": False, "minutes": 120, "source": "mix", "filter": "strict",
-            "chars": [], "keep": 50, "lock": True, "minWidth": 1920, "mood": ""}
+            "chars": [], "keep": 50, "lock": True, "minWidth": 1920, "mood": "",
+            "screens": "each"}   # each = own image per screen, same = one image everywhere
 
 
 def wall_cfg(cfg):
@@ -2619,11 +2620,83 @@ def is_safe(path):
     return wall_state()["meta"].get(path, {}).get("rating", "s") == "s"
 
 
-def set_wallpaper(cfg, path):
-    run(["plasma-apply-wallpaperimage", path])
+# ---- multiple screens
+
+def screens():
+    """Screens known to Plasma: [{"screen": 0, "w": 2560, "h": 1440}, …], primary first.
+    Falls back to one screen if Plasma can't be asked (e.g. not running)."""
+    script = """var out = [], seen = {}; var ds = desktops();
+for (var i = 0; i < ds.length; ++i) {
+    var d = ds[i];
+    if (d.screen < 0 || seen[d.screen]) continue;
+    seen[d.screen] = true;
+    var g = screenGeometry(d.screen);
+    out.push({ screen: d.screen, w: g.width, h: g.height });
+}
+print(JSON.stringify(out));"""
+    res = run([qdbus(), "org.kde.plasmashell", "/PlasmaShell", "org.kde.PlasmaShell.evaluateScript", script])
+    try:
+        found = sorted(json.loads(res.stdout.strip()), key=lambda x: x["screen"])
+        if found:
+            return found
+    except Exception:
+        pass
+    return [{"screen": 0, "w": 1920, "h": 1080}]
+
+
+def image_size(path):
+    try:
+        from PIL import Image
+        with Image.open(path) as im:
+            return im.size
+    except Exception:
+        return (16, 9)
+
+
+def pick_for_screens(scr, main, candidates):
+    """One different image per extra screen; portrait screens prefer portrait images."""
+    import random
+    chosen, left = {}, [c for c in candidates if c != main]
+    random.shuffle(left)
+    for sc in scr[1:]:
+        if not left:
+            break
+        portrait = sc["h"] > sc["w"]
+        best = next((c for c in left if (image_size(c)[1] > image_size(c)[0]) == portrait), left[0])
+        chosen[sc["screen"]] = best
+        left.remove(best)
+    return chosen
+
+
+def apply_screens(mapping):
+    """Sets one image per screen: {screen: path}. Screens missing in the map keep the image of screen 0."""
+    main = mapping.get(0) or next(iter(mapping.values()))
+    script = """var map = %s; var main = %s; var ds = desktops();
+for (var i = 0; i < ds.length; ++i) {
+    var d = ds[i];
+    if (d.screen < 0) continue;
+    d.wallpaperPlugin = "org.kde.image";
+    d.currentConfigGroup = ["Wallpaper", "org.kde.image", "General"];
+    d.writeConfig("Image", "file://" + (map[d.screen] || main));
+    d.writeConfig("FillMode", "2");
+}""" % (json.dumps({str(k): v for k, v in mapping.items()}), json.dumps(main))
+    res = run([qdbus(), "org.kde.plasmashell", "/PlasmaShell", "org.kde.PlasmaShell.evaluateScript", script])
+    if res is None or res.returncode != 0:
+        run(["plasma-apply-wallpaperimage", main])
+
+
+def set_wallpaper(cfg, path, extra=None):
+    """path = main screen (colors, lock and login screen follow it); extra = {screen: path}."""
+    if extra:
+        mapping = dict(extra)
+        mapping[0] = path
+        apply_screens(mapping)
+    else:
+        run(["plasma-apply-wallpaperimage", path])
     # remember as current first – colors, terminal background and Firefox use the new image
     st = wall_state()
     st["current"] = path
+    st["screens"] = {str(k): v for k, v in (extra or {}).items()}
     save_wall_state(st)
     auto_colors(cfg, path)
     if not is_safe(path):
@@ -2670,9 +2743,24 @@ def wall_next(cfg, quiet=False):
     if not choice:
         say(_('Keine passenden Bilder – Anime gewählt? Internet? Sonst andere Figur/Filter wählen'))
         return False
-    set_wallpaper(cfg, choice)
+    extra = {}
+    scr = screens() if w["screens"] == "each" else []
+    if len(scr) > 1:
+        need = len(scr) - 1
+        cands = [p for p in fresh if p != choice]
+        if len(cands) < need and w["source"] in ("konachan", "mix"):
+            wall_fetch(cfg, 6, quiet=True)
+            st = wall_state()
+            cands = [p for p in unseen(wall_pool(cfg)) if p != choice]
+        if len(cands) < need:   # not enough unseen images: reuse already seen ones
+            cands += [p for p in wall_pool(cfg) if p != choice and p not in cands]
+        # revealing images stay on the main screen only if every screen gets one anyway – keep it simple: safe on extra screens
+        cands = [p for p in cands if is_safe(p)] or cands
+        extra = pick_for_screens(scr, choice, cands)
+    set_wallpaper(cfg, choice, extra)
+    st = wall_state()
     st["current"] = choice
-    st["history"].append(choice)
+    st["history"].extend([choice, *extra.values()])
     save_wall_state(st)
     if not quiet:
         meta = st["meta"].get(choice, {})
@@ -2756,7 +2844,12 @@ def wall_set(cfg, path):
         wall_timer(cfg, False)
     cfg["images"]["wallpaper"] = path
     save_config(cfg)
-    set_wallpaper(cfg, path)
+    st = wall_state()
+    keep = {int(k): v for k, v in (st.get("screens") or {}).items() if os.path.exists(v)}
+    if wall_cfg(cfg)["screens"] == "each" and len(screens()) > 1 and keep:
+        set_wallpaper(cfg, path, keep)    # only the main screen changes
+    else:
+        set_wallpaper(cfg, path)
     st = wall_state()
     st["current"] = path
     save_wall_state(st)
@@ -2796,7 +2889,9 @@ def wall_status(cfg):
     favs = [n for n in os.listdir(fav) if n.lower().endswith(IMAGE_EXT)] if os.path.isdir(fav) else []
     return {"settings": wall_cfg(cfg), "current": cur, "thumb": make_thumb(cur) if cur else "",
             "isFavorite": bool(cur) and cur.startswith(fav + os.sep), "artist": meta.get("artist", ""),
-            "page": meta.get("page", ""), "login": login_ready(), "loginOutdated": login_outdated(), "cached": len(cache), "favorites": len(favs), "favoritesDir": fav}
+            "page": meta.get("page", ""), "screenCount": len(screens()),
+            "screens": {k: make_thumb(v) for k, v in (st.get("screens") or {}).items() if os.path.exists(v)},
+            "login": login_ready(), "loginOutdated": login_outdated(), "cached": len(cache), "favorites": len(favs), "favoritesDir": fav}
 
 
 # --------------------------------------------------------------------------
@@ -4113,7 +4208,7 @@ def main(argv=None):
                                        "on", "auto-on", "auto-off", "sync", "remove-timer"])
     up.add_argument("--notify", action="store_true", help="desktop notification if a new version exists")
     wl = sub.add_parser("wall", help="rotating wallpapers (source configurable, default Konachan)")
-    wl.add_argument("action", choices=["next", "fav", "ban", "fetch", "on", "off", "set", "list", "status", "open-favorites"])
+    wl.add_argument("action", choices=["next", "fav", "ban", "fetch", "on", "off", "set", "list", "status", "open-favorites", "screens"])
     wl.add_argument("arg", nargs="?", default="", help="fetch: count, set: image file")
     wl.add_argument("--quiet", action="store_true")
     wl.add_argument("--safe", action="store_true", help=argparse.SUPPRESS)
@@ -4315,6 +4410,13 @@ def main(argv=None):
             wall_timer(cfg, args.action == "on")
             if args.action == "on":
                 wall_next(cfg)
+        elif args.action == "screens":
+            if args.arg not in ("each", "same"):
+                sys.exit("animestage wall screens each|same")
+            cfg["wallswitch"] = dict(wall_cfg(cfg), screens=args.arg)
+            save_config(cfg)
+            say(_("Jeder Bildschirm bekommt ein eigenes Bild") if args.arg == "each" else _("Alle Bildschirme zeigen dasselbe Bild"))
+            wall_next(cfg, quiet=True)
         elif args.action == "status":
             print(json.dumps(wall_status(cfg), ensure_ascii=False))
         elif args.action == "open-favorites":

@@ -11,6 +11,7 @@ Wpisz tytuł anime, a AnimeStage dopasuje do niego cały pulpit: zmieniające si
 
 - **Dowolne anime** – wyszukiwanie w AniList; tytuł, baner i postacie (z wiekiem) pobierają się same.
 - **Zmieniające się tapety** – nowe obrazy z Konachan co 2 godziny (można zmienić), dobrane do postaci, filtra i nastroju. Ulubione możesz zapisać, a nietrafione odrzucić.
+- **Kilka ekranów** – każdy ekran dostaje własną tapetę z twojego anime (ekrany ustawione pionowo w miarę możliwości obrazy pionowe). Wolisz ten sam obraz wszędzie? Zmienisz to w **Centrum sterowania → Tapeta → Kilka ekranów**.
 - **Kolory podążają za tapetą** – z każdego nowego obrazu brane są kolory akcentu dla Plasmy, dekoracji okien, ikon folderów (Papirus), terminala, Firefoksa i VS Code.
 - **Panel w stylu anime** – menu start z postacią, pasek zadań z tytułami okien jak w Windows, odtwarzacz muzyki, pierścienie CPU/RAM/GPU i kalendarz.
 - **Terminal** – kitty lub Konsole w kolorach motywu, powitanie ze świeżym obrazem i informacjami o systemie, znak zachęty Starship, a jeśli chcesz – obraz jako tło.
@@ -124,6 +125,7 @@ animestage search frieren            # szukaj w AniList
 animestage anime 154587 --apply      # użyj wybranego anime
 animestage wall next | fav | ban     # następna tapeta, zapisz w ulubionych, nigdy więcej nie pokazuj
 animestage set wallswitch.minutes 60 # odstęp między zmianami
+animestage wall screens each|same   # osobny obraz na każdym ekranie lub ten sam wszędzie
 animestage themed new terminal --tags "night, city"   # własne wyszukiwanie tła terminala
 animestage source check              # czy strony z obrazami odpowiadają?
 animestage status

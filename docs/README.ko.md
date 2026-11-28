@@ -11,6 +11,7 @@
 
 - **어떤 애니메이션이든**: AniList로 검색하면 제목, 배너, 캐릭터(나이 포함)를 자동으로 가져옵니다.
 - **바뀌는 배경화면**: 2시간마다(조절 가능) Konachan에서 새 이미지를 받아 오며, 캐릭터·필터·분위기로 고를 수 있습니다. 마음에 드는 이미지는 즐겨찾기에, 안 맞는 이미지는 제외할 수 있습니다.
+- **여러 화면**: 화면마다 애니메이션의 다른 배경화면을 보여 줍니다(세로로 세운 화면에는 세로 이미지 우선). 모든 화면에 같은 이미지를 원하면 **제어 센터 → 배경화면 → 여러 화면**에서 바꿀 수 있습니다.
 - **배경화면을 따라가는 색상**: 새 이미지마다 강조색을 뽑아 Plasma, 창 장식, 폴더 아이콘(Papirus), 터미널, Firefox, VS Code에 적용합니다.
 - **애니메이션 스타일 패널**: 캐릭터가 있는 시작 메뉴, Windows처럼 창 이름이 보이는 작업 표시줄, 음악 플레이어, CPU/RAM/GPU 링, 캘린더.
 - **터미널**: 테마 색상의 kitty 또는 Konsole, 새 이미지와 시스템 정보가 나오는 인사말, Starship 프롬프트, 원하면 배경 이미지도.
@@ -124,6 +125,7 @@ animestage search frieren            # AniList 검색
 animestage anime 154587 --apply      # 애니메이션 사용
 animestage wall next | fav | ban     # 다음 배경화면 / 즐겨찾기에 저장 / 다시 보지 않기
 animestage set wallswitch.minutes 60 # 바꾸는 간격
+animestage wall screens each|same   # 화면마다 다른 이미지 또는 모두 같은 이미지
 animestage themed new terminal --tags "night, city"   # 터미널 배경 직접 검색
 animestage source check              # 이미지 사이트에 연결되는지 확인
 animestage status

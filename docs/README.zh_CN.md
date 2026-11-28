@@ -11,6 +11,7 @@
 
 - **什么动漫都行**：通过 AniList 搜索，标题、横幅和角色（含年龄）都会自动获取。
 - **自动轮换壁纸**：每 2 小时（可调）从 Konachan 获取新图片，可按角色、过滤和氛围挑选。喜欢的可以收藏，不喜欢的可以排除。
+- **多个屏幕**：每个屏幕都会显示你的动漫中不同的壁纸（竖屏优先使用竖版图片）。想让所有屏幕显示同一张？在 **控制中心 → 壁纸 → 多个屏幕** 中切换。
 - **配色跟着壁纸走**：从每张新图片中提取强调色，应用到 Plasma、窗口装饰、文件夹图标（Papirus）、终端、Firefox 和 VS Code。
 - **动漫风格的面板**：带角色的开始菜单、像 Windows 一样显示窗口标题的任务栏、音乐播放器、CPU/内存/GPU 圆环和日历。
 - **终端**：主题配色的 kitty 或 Konsole，带新图片和系统信息的问候语，Starship 提示符，还可以设置背景图片。
@@ -124,6 +125,7 @@ animestage search frieren            # 在 AniList 搜索
 animestage anime 154587 --apply      # 使用某部动漫
 animestage wall next | fav | ban     # 下一张壁纸 / 收藏 / 不再显示
 animestage set wallswitch.minutes 60 # 轮换间隔
+animestage wall screens each|same   # 每个屏幕不同图片或全部相同
 animestage themed new terminal --tags "night, city"   # 自定义搜索终端背景
 animestage source check              # 图片网站能否访问？
 animestage status
