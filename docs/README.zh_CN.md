@@ -5,7 +5,7 @@
 
 🌐 [English](../README.md) · [Deutsch](README.de.md) · [日本語](README.ja.md) · [Français](README.fr.md) · [Español](README.es.md) · [Português (BR)](README.pt_BR.md) · [Italiano](README.it.md) · [Polski](README.pl.md) · [Nederlands](README.nl.md) · [Русский](README.ru.md) · **简体中文** · [繁體中文](README.zh_TW.md) · [한국어](README.ko.md)
 
-![带有《葬送的芙莉莲》壁纸和 AnimeStage 面板的桌面](screenshots/desktop.jpg)
+![带有《葬送的芙莉莲》壁纸和 AnimeStage 面板的桌面](screenshots/zh_CN/desktop.jpg)
 
 ## 功能
 
@@ -22,23 +22,23 @@
 
 ### 像 Windows 一样的任务栏
 
-![显示窗口标题的任务栏](screenshots/taskbar.png)
+![显示窗口标题的任务栏](screenshots/zh_CN/taskbar.png)
 
 每个窗口都有自己的按钮，图标旁显示标题——开两个 Firefox 窗口就有两个按钮。固定的应用会留在你放的位置，窗口也在那里打开。在 **控制中心 → 外观 → 任务栏** 中可以隐藏标题、合并窗口或选择宽度（窄 / 中 / 宽）。
 
 ### 壁纸与配色
 
-![三张壁纸，以及 AnimeStage 从每张中提取的颜色](screenshots/wallpapers.jpg)
+![三张壁纸，以及 AnimeStage 从每张中提取的颜色](screenshots/zh_CN/wallpapers.jpg)
 
 每张新壁纸都会带来自己的配色：AnimeStage 从图片中提取强调色和背景色，重新为面板、窗口、图标、终端、Firefox 和 VS Code 着色——每 2 小时自动进行。每张图片底部的面板显示的就是从这张图片提取的颜色。
 
 ### 开始菜单、日历和系统负载
 
-![AnimeStage：开始菜单、日历和系统负载](screenshots/preview.png)
+![AnimeStage：开始菜单、日历和系统负载](screenshots/zh_CN/preview.png)
 
 | 控制中心——动漫与角色 | 控制中心——壁纸 |
 |---|---|
-| ![控制中心：动漫](screenshots/control-anime.png) | ![控制中心：壁纸](screenshots/control-wallpaper.png) |
+| ![控制中心：动漫](screenshots/zh_CN/control-anime.png) | ![控制中心：壁纸](screenshots/zh_CN/control-wallpaper.png) |
 
 ## 系统要求
 

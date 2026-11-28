@@ -5,7 +5,7 @@
 
 🌐 [English](../README.md) · [Deutsch](README.de.md) · [日本語](README.ja.md) · [Français](README.fr.md) · [Español](README.es.md) · [Português (BR)](README.pt_BR.md) · [Italiano](README.it.md) · [Polski](README.pl.md) · [Nederlands](README.nl.md) · [Русский](README.ru.md) · [简体中文](README.zh_CN.md) · **繁體中文** · [한국어](README.ko.md)
 
-![搭配《葬送的芙莉蓮》桌布與 AnimeStage 面板的桌面](screenshots/desktop.jpg)
+![搭配《葬送的芙莉蓮》桌布與 AnimeStage 面板的桌面](screenshots/zh_TW/desktop.jpg)
 
 ## 功能
 
@@ -22,23 +22,23 @@
 
 ### 像 Windows 一樣的工作列
 
-![顯示視窗標題的工作列](screenshots/taskbar.png)
+![顯示視窗標題的工作列](screenshots/zh_TW/taskbar.png)
 
 每個視窗都有自己的按鈕，圖示旁顯示標題——開兩個 Firefox 視窗就有兩個按鈕。釘選的應用程式會留在你放的位置，視窗也會在那裡開啟。在 **控制中心 → 外觀 → 工作列** 中可以隱藏標題、合併視窗或選擇寬度（窄／中／寬）。
 
 ### 桌布與色彩
 
-![三張桌布，以及 AnimeStage 從每張擷取的色彩](screenshots/wallpapers.jpg)
+![三張桌布，以及 AnimeStage 從每張擷取的色彩](screenshots/zh_TW/wallpapers.jpg)
 
 每張新桌布都會帶來自己的色彩：AnimeStage 從圖片擷取強調色與背景色，重新為面板、視窗、圖示、終端機、Firefox 和 VS Code 上色——每 2 小時自動進行。每張圖片下方的面板顯示的就是從這張圖片擷取的色彩。
 
 ### 開始選單、行事曆與系統負載
 
-![AnimeStage：開始選單、行事曆與系統負載](screenshots/preview.png)
+![AnimeStage：開始選單、行事曆與系統負載](screenshots/zh_TW/preview.png)
 
 | 控制中心——動畫與角色 | 控制中心——桌布 |
 |---|---|
-| ![控制中心：動畫](screenshots/control-anime.png) | ![控制中心：桌布](screenshots/control-wallpaper.png) |
+| ![控制中心：動畫](screenshots/zh_TW/control-anime.png) | ![控制中心：桌布](screenshots/zh_TW/control-wallpaper.png) |
 
 ## 系統需求
 

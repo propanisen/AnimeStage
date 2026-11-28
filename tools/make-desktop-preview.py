@@ -7,7 +7,7 @@ The panel is an illustration drawn with Pillow in the AnimeStage style (real
 Papirus icons, M PLUS Rounded font, colors from `colors_from_image`), because
 the real task manager can't be rendered offscreen without real windows.
 
-    tools/make-desktop-preview.py OUTDIR DESKTOP.jpg GALLERY1.jpg GALLERY2.jpg GALLERY3.jpg
+    tools/make-desktop-preview.py [--lang CODE] OUTDIR DESKTOP.jpg GALLERY1.jpg GALLERY2.jpg GALLERY3.jpg
 """
 import importlib.machinery
 import importlib.util
@@ -31,7 +31,36 @@ S = 2                                   # draw at 2x, downscale afterwards
 TMP = tempfile.mkdtemp()
 
 
+LANG = "en"
+# window titles and the clock date in the panel, per language
+LOCAL = {   # (Downloads folder, new Firefox tab, date)
+    "en": ("Downloads", "New Tab", "Tue 25 Nov"),
+    "de": ("Downloads", "Neuer Tab", "Di. 25. Nov."),
+    "ja": ("ダウンロード", "新しいタブ", "11月25日(火)"),
+    "fr": ("Téléchargements", "Nouvel onglet", "mar. 25 nov."),
+    "es": ("Descargas", "Nueva pestaña", "mar 25 nov"),
+    "pt_BR": ("Downloads", "Nova aba", "ter., 25 nov."),
+    "it": ("Scaricati", "Nuova scheda", "mar 25 nov"),
+    "pl": ("Pobrane", "Nowa karta", "wt., 25 lis"),
+    "nl": ("Downloads", "Nieuw tabblad", "di 25 nov"),
+    "ru": ("Загрузки", "Новая вкладка", "вт, 25 нояб."),
+    "zh_CN": ("下载", "新标签页", "11月25日 周二"),
+    "zh_TW": ("下載", "新分頁", "11月25日 週二"),
+    "ko": ("다운로드", "새 탭", "11월 25일 (화)"),
+}
+# the theme font has no Hangul / Chinese-only characters → Noto Sans CJK for these
+CJK = {"zh_CN": "SC", "zh_TW": "TC", "ko": "KR"}
+CJK_FILE = {"Regular": "Regular", "Medium": "Medium", "Bold": "Bold", "ExtraBold": "Black"}
+_fonts = {}
+
+
 def font(size, weight="Bold"):
+    if LANG in CJK:
+        path = f"/usr/share/fonts/google-noto-sans-cjk-fonts/NotoSansCJK-{CJK_FILE.get(weight, 'Bold')}.ttc"
+        key = (path, CJK[LANG])
+        if key not in _fonts:   # find the collection index of the wanted region
+            _fonts[key] = next(i for i in range(10) if CJK[LANG] in ImageFont.truetype(path, 10, index=i).getname()[0])
+        return ImageFont.truetype(path, int(size * S), index=_fonts[key])
     return ImageFont.truetype(os.path.join(FONTS, f"MPLUSRounded1c-{weight}.ttf"), int(size * S))
 
 
@@ -81,6 +110,17 @@ def wrap2(d, text, f, width):
     return lines
 
 
+def tasks():
+    dl, tab, _date = LOCAL.get(LANG, LOCAL["en"])
+    return [  # (icon, title, active, running)
+        ("system-file-manager", f"{dl} — Dolphin", False, True),
+        ("kitty", "~ : fastfetch — kitty", False, True),
+        ("firefox", "Frieren: Beyond Journey's End — AniList — Mozilla Firefox", True, True),
+        ("firefox", f"{tab} — Mozilla Firefox", False, True),
+        ("code", "README.md — AnimeStage — Visual Studio Code", False, True),
+    ]
+
+
 TASKS = [  # (icon, title, active, running)
     ("system-file-manager", "Downloads — Dolphin", False, True),
     ("kitty", "~ : fastfetch — kitty", False, True),
@@ -90,7 +130,7 @@ TASKS = [  # (icon, title, active, running)
 ]
 
 
-def draw_panel(base, c, y0, x0=None, w=None, h=52, tasks=TASKS, compact=False):
+def draw_panel(base, c, y0, x0=None, w=None, h=52, tasks=None, compact=False):
     """Floating AnimeStage panel onto RGBA image `base` (already 2x)."""
     W = base.width
     x0 = 10 * S if x0 is None else x0
@@ -118,6 +158,7 @@ def draw_panel(base, c, y0, x0=None, w=None, h=52, tasks=TASKS, compact=False):
     x += 2 * r + 12 * S
 
     # task manager: icon + window title, every window separate
+    tasks = tasks or globals()["tasks"]()
     tf = font(11.5, "Medium") if os.path.exists(os.path.join(FONTS, "MPLUSRounded1c-Medium.ttf")) else font(11.5, "Regular")
     tw = (118 if compact else 172) * S
     for name, title, active, running in tasks:
@@ -152,7 +193,7 @@ def draw_panel(base, c, y0, x0=None, w=None, h=52, tasks=TASKS, compact=False):
     d.text((cx, cy - 15 * S), hh, font=cf, fill=rgb(c["text"]))
     d.text((cx + d.textlength(hh, font=cf), cy - 15 * S), ":", font=cf, fill=acc)
     d.text((cx + d.textlength(hh + ":", font=cf), cy - 15 * S), mm, font=cf, fill=rgb(c["text"]))
-    dt = "Tue 25 Nov"
+    dt = LOCAL.get(LANG, LOCAL["en"])[2]
     d.text((right - d.textlength(dt, font=df), cy + 3 * S), dt, font=df, fill=rgb(c["muted"]))
     right = int(cx) - 16 * S
     if compact:
@@ -228,8 +269,12 @@ def gallery(out, walls):
 
 
 if __name__ == "__main__":
-    if len(sys.argv) < 4:
+    args = sys.argv[1:]
+    if args[:1] == ["--lang"]:
+        LANG, args = args[1], args[2:]
+    if len(args) < 3:
         sys.exit(__doc__)
-    outdir = sys.argv[1]
-    desktop(outdir, sys.argv[2])
-    gallery(outdir, sys.argv[3:])
+    outdir = args[0]
+    os.makedirs(outdir, exist_ok=True)
+    desktop(outdir, args[1])
+    gallery(outdir, args[2:])

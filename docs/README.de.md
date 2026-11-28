@@ -5,7 +5,7 @@ Du gibst einen Anime ein, und AnimeStage gestaltet den ganzen Desktop passend da
 
 🌐 [English](../README.md) · **Deutsch** · [日本語](README.ja.md) · [Français](README.fr.md) · [Español](README.es.md) · [Português (BR)](README.pt_BR.md) · [Italiano](README.it.md) · [Polski](README.pl.md) · [Nederlands](README.nl.md) · [Русский](README.ru.md) · [简体中文](README.zh_CN.md) · [繁體中文](README.zh_TW.md) · [한국어](README.ko.md)
 
-![AnimeStage-Desktop mit Frieren-Hintergrund und AnimeStage-Panel](screenshots/desktop.jpg)
+![AnimeStage-Desktop mit Frieren-Hintergrund und AnimeStage-Panel](screenshots/de/desktop.jpg)
 
 ## Funktionen
 
@@ -22,23 +22,23 @@ Du gibst einen Anime ein, und AnimeStage gestaltet den ganzen Desktop passend da
 
 ### Taskleiste wie bei Windows
 
-![Taskleiste mit Fensternamen](screenshots/taskbar.png)
+![Taskleiste mit Fensternamen](screenshots/de/taskbar.png)
 
 Jedes Fenster bekommt einen eigenen Eintrag, neben dem Symbol steht sein Name. Zwei offene Firefox-Fenster ergeben also zwei Einträge. Angeheftete Programme bleiben an ihrem Platz, und ihre Fenster öffnen sich genau dort. Unter **Kontrollzentrum → Oberfläche → Taskleiste** kannst du die Namen ausblenden, Fenster gruppieren oder die Breite der Einträge ändern (schmal, mittel oder breit).
 
 ### Hintergründe und Farben
 
-![Drei Hintergründe mit den Farben, die AnimeStage jeweils daraus übernimmt](screenshots/wallpapers.jpg)
+![Drei Hintergründe mit den Farben, die AnimeStage jeweils daraus übernimmt](screenshots/de/wallpapers.jpg)
 
 Jeder neue Hintergrund bringt seine eigenen Farben mit. AnimeStage übernimmt Akzent- und Hintergrundfarbe aus dem Bild und färbt damit Panel, Fenster, Symbole, Terminal, Firefox und VS Code ein – automatisch alle zwei Stunden. Das Panel unten in jedem Beispiel zeigt die Farben, die aus genau diesem Bild stammen.
 
 ### Startmenü, Kalender und Auslastung
 
-![AnimeStage: Startmenü, Kalender und Auslastung](screenshots/preview.png)
+![AnimeStage: Startmenü, Kalender und Auslastung](screenshots/de/preview.png)
 
 | Kontrollzentrum – Anime und Figuren | Kontrollzentrum – Hintergrund |
 |---|---|
-| ![Kontrollzentrum: Anime](screenshots/control-anime.png) | ![Kontrollzentrum: Hintergrund](screenshots/control-wallpaper.png) |
+| ![Kontrollzentrum: Anime](screenshots/de/control-anime.png) | ![Kontrollzentrum: Hintergrund](screenshots/de/control-wallpaper.png) |
 
 ## Voraussetzungen
 

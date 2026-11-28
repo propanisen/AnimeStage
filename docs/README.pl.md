@@ -5,7 +5,7 @@ Wpisz tytuł anime, a AnimeStage dopasuje do niego cały pulpit: zmieniające si
 
 🌐 [English](../README.md) · [Deutsch](README.de.md) · [日本語](README.ja.md) · [Français](README.fr.md) · [Español](README.es.md) · [Português (BR)](README.pt_BR.md) · [Italiano](README.it.md) · **Polski** · [Nederlands](README.nl.md) · [Русский](README.ru.md) · [简体中文](README.zh_CN.md) · [繁體中文](README.zh_TW.md) · [한국어](README.ko.md)
 
-![Pulpit AnimeStage z tapetą z Frieren i panelem AnimeStage](screenshots/desktop.jpg)
+![Pulpit AnimeStage z tapetą z Frieren i panelem AnimeStage](screenshots/pl/desktop.jpg)
 
 ## Możliwości
 
@@ -22,23 +22,23 @@ Wpisz tytuł anime, a AnimeStage dopasuje do niego cały pulpit: zmieniające si
 
 ### Pasek zadań jak w Windows
 
-![Pasek zadań z tytułami okien](screenshots/taskbar.png)
+![Pasek zadań z tytułami okien](screenshots/pl/taskbar.png)
 
 Każde okno ma własny przycisk z tytułem obok ikony – dwa okna Firefoksa to dwa przyciski. Przypięte aplikacje zostają tam, gdzie je umieściłeś, a ich okna otwierają się dokładnie w tym miejscu. W **Centrum sterowania → Wygląd → Pasek zadań** możesz ukryć tytuły, grupować okna albo wybrać szerokość (wąskie / średnie / szerokie).
 
 ### Tapety i kolory
 
-![Trzy tapety z kolorami, które AnimeStage z nich pobiera](screenshots/wallpapers.jpg)
+![Trzy tapety z kolorami, które AnimeStage z nich pobiera](screenshots/pl/wallpapers.jpg)
 
 Każda nowa tapeta przynosi własne kolory: AnimeStage pobiera z obrazu kolor akcentu i tła, po czym przemalowuje panel, okna, ikony, terminal, Firefoksa i VS Code – automatycznie co 2 godziny. Panel na dole każdego obrazu pokazuje kolory właśnie tego obrazu.
 
 ### Menu start, kalendarz i obciążenie systemu
 
-![AnimeStage: menu start, kalendarz i obciążenie systemu](screenshots/preview.png)
+![AnimeStage: menu start, kalendarz i obciążenie systemu](screenshots/pl/preview.png)
 
 | Centrum sterowania – anime i postacie | Centrum sterowania – tapeta |
 |---|---|
-| ![Centrum sterowania: anime](screenshots/control-anime.png) | ![Centrum sterowania: tapeta](screenshots/control-wallpaper.png) |
+| ![Centrum sterowania: anime](screenshots/pl/control-anime.png) | ![Centrum sterowania: tapeta](screenshots/pl/control-wallpaper.png) |
 
 ## Wymagania
 

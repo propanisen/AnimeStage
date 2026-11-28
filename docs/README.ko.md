@@ -5,7 +5,7 @@
 
 🌐 [English](../README.md) · [Deutsch](README.de.md) · [日本語](README.ja.md) · [Français](README.fr.md) · [Español](README.es.md) · [Português (BR)](README.pt_BR.md) · [Italiano](README.it.md) · [Polski](README.pl.md) · [Nederlands](README.nl.md) · [Русский](README.ru.md) · [简体中文](README.zh_CN.md) · [繁體中文](README.zh_TW.md) · **한국어**
 
-![프리렌 배경화면과 AnimeStage 패널이 있는 데스크톱](screenshots/desktop.jpg)
+![프리렌 배경화면과 AnimeStage 패널이 있는 데스크톱](screenshots/ko/desktop.jpg)
 
 ## 기능
 
@@ -22,23 +22,23 @@
 
 ### Windows 같은 작업 표시줄
 
-![창 이름이 보이는 작업 표시줄](screenshots/taskbar.png)
+![창 이름이 보이는 작업 표시줄](screenshots/ko/taskbar.png)
 
 창마다 아이콘 옆에 이름이 붙은 버튼이 따로 생깁니다. Firefox 창이 두 개면 버튼도 두 개입니다. 고정한 앱은 놓은 자리에 그대로 있고, 창도 그 자리에서 열립니다. **제어 센터 → 모양 → 작업 표시줄**에서 이름 숨기기, 창 묶기, 너비(좁게 / 보통 / 넓게)를 설정할 수 있습니다.
 
 ### 배경화면과 색상
 
-![배경화면 세 장과 AnimeStage가 각각에서 뽑은 색상](screenshots/wallpapers.jpg)
+![배경화면 세 장과 AnimeStage가 각각에서 뽑은 색상](screenshots/ko/wallpapers.jpg)
 
 새 배경화면마다 색상도 함께 바뀝니다. AnimeStage가 이미지에서 강조색과 배경색을 뽑아 패널, 창, 아이콘, 터미널, Firefox, VS Code를 다시 칠합니다 – 2시간마다 자동으로. 각 그림 아래쪽 패널은 바로 그 이미지에서 뽑은 색상입니다.
 
 ### 시작 메뉴, 캘린더, 시스템 부하
 
-![AnimeStage: 시작 메뉴, 캘린더, 시스템 부하](screenshots/preview.png)
+![AnimeStage: 시작 메뉴, 캘린더, 시스템 부하](screenshots/ko/preview.png)
 
 | 제어 센터 – 애니메이션과 캐릭터 | 제어 센터 – 배경화면 |
 |---|---|
-| ![제어 센터: 애니메이션](screenshots/control-anime.png) | ![제어 센터: 배경화면](screenshots/control-wallpaper.png) |
+| ![제어 센터: 애니메이션](screenshots/ko/control-anime.png) | ![제어 센터: 배경화면](screenshots/ko/control-wallpaper.png) |
 
 ## 요구 사항
 

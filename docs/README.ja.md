@@ -5,7 +5,7 @@
 
 🌐 [English](../README.md) · [Deutsch](README.de.md) · **日本語** · [Français](README.fr.md) · [Español](README.es.md) · [Português (BR)](README.pt_BR.md) · [Italiano](README.it.md) · [Polski](README.pl.md) · [Nederlands](README.nl.md) · [Русский](README.ru.md) · [简体中文](README.zh_CN.md) · [繁體中文](README.zh_TW.md) · [한국어](README.ko.md)
 
-![フリーレンの壁紙と AnimeStage パネルのデスクトップ](screenshots/desktop.jpg)
+![フリーレンの壁紙と AnimeStage パネルのデスクトップ](screenshots/ja/desktop.jpg)
 
 ## できること
 
@@ -22,23 +22,23 @@
 
 ### Windows のようなタスクバー
 
-![ウィンドウ名が表示されるタスクバー](screenshots/taskbar.png)
+![ウィンドウ名が表示されるタスクバー](screenshots/ja/taskbar.png)
 
 ウィンドウごとに、アイコンの横に名前のついたボタンが並びます。Firefox を2つ開けばボタンも2つです。ピン留めしたアプリは置いた場所から動かず、ウィンドウもその場所に開きます。**コントロールセンター → 外観 → タスクバー** で、名前の非表示、ウィンドウのグループ化、幅（狭い／ふつう／広い）を設定できます。
 
 ### 壁紙と色
 
-![3枚の壁紙と、それぞれから AnimeStage が取り出した色](screenshots/wallpapers.jpg)
+![3枚の壁紙と、それぞれから AnimeStage が取り出した色](screenshots/ja/wallpapers.jpg)
 
 壁紙が変わると色も変わります。AnimeStage が画像からアクセントカラーと背景色を取り出し、パネル、ウィンドウ、アイコン、ターミナル、Firefox、VS Code を塗り替えます——2時間ごとに自動で。各画像の下のパネルは、その画像から取った色です。
 
 ### スタートメニュー、カレンダー、システム負荷
 
-![AnimeStage：スタートメニュー、カレンダー、システム負荷](screenshots/preview.png)
+![AnimeStage：スタートメニュー、カレンダー、システム負荷](screenshots/ja/preview.png)
 
 | コントロールセンター——アニメとキャラクター | コントロールセンター——壁紙 |
 |---|---|
-| ![コントロールセンター：アニメ](screenshots/control-anime.png) | ![コントロールセンター：壁紙](screenshots/control-wallpaper.png) |
+| ![コントロールセンター：アニメ](screenshots/ja/control-anime.png) | ![コントロールセンター：壁紙](screenshots/ja/control-wallpaper.png) |
 
 ## 動作環境
 

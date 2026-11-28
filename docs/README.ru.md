@@ -5,7 +5,7 @@
 
 🌐 [English](../README.md) · [Deutsch](README.de.md) · [日本語](README.ja.md) · [Français](README.fr.md) · [Español](README.es.md) · [Português (BR)](README.pt_BR.md) · [Italiano](README.it.md) · [Polski](README.pl.md) · [Nederlands](README.nl.md) · **Русский** · [简体中文](README.zh_CN.md) · [繁體中文](README.zh_TW.md) · [한국어](README.ko.md)
 
-![Рабочий стол AnimeStage с обоями по «Фрирен» и панелью AnimeStage](screenshots/desktop.jpg)
+![Рабочий стол AnimeStage с обоями по «Фрирен» и панелью AnimeStage](screenshots/ru/desktop.jpg)
 
 ## Возможности
 
@@ -22,23 +22,23 @@
 
 ### Панель задач как в Windows
 
-![Панель задач с названиями окон](screenshots/taskbar.png)
+![Панель задач с названиями окон](screenshots/ru/taskbar.png)
 
 У каждого окна своя кнопка с названием рядом со значком — два окна Firefox дают две кнопки. Закреплённые приложения остаются на своих местах, и их окна открываются там же. В разделе **Центр управления → Внешний вид → Панель задач** можно скрыть названия, группировать окна или выбрать ширину (узкие / средние / широкие).
 
 ### Обои и цвета
 
-![Три варианта обоев с цветами, которые AnimeStage из них берёт](screenshots/wallpapers.jpg)
+![Три варианта обоев с цветами, которые AnimeStage из них берёт](screenshots/ru/wallpapers.jpg)
 
 Каждые новые обои приносят свои цвета: AnimeStage берёт из изображения акцентный и фоновый цвет и перекрашивает панель, окна, значки, терминал, Firefox и VS Code — автоматически каждые 2 часа. Панель внизу каждой картинки показывает цвета именно этого изображения.
 
 ### Меню запуска, календарь и нагрузка системы
 
-![AnimeStage: меню запуска, календарь и нагрузка системы](screenshots/preview.png)
+![AnimeStage: меню запуска, календарь и нагрузка системы](screenshots/ru/preview.png)
 
 | Центр управления — аниме и персонажи | Центр управления — обои |
 |---|---|
-| ![Центр управления: аниме](screenshots/control-anime.png) | ![Центр управления: обои](screenshots/control-wallpaper.png) |
+| ![Центр управления: аниме](screenshots/ru/control-anime.png) | ![Центр управления: обои](screenshots/ru/control-wallpaper.png) |
 
 ## Требования
 

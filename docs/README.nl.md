@@ -5,7 +5,7 @@ Typ een anime in en AnimeStage bouwt het hele bureaublad eromheen: wisselende ac
 
 🌐 [English](../README.md) · [Deutsch](README.de.md) · [日本語](README.ja.md) · [Français](README.fr.md) · [Español](README.es.md) · [Português (BR)](README.pt_BR.md) · [Italiano](README.it.md) · [Polski](README.pl.md) · **Nederlands** · [Русский](README.ru.md) · [简体中文](README.zh_CN.md) · [繁體中文](README.zh_TW.md) · [한국어](README.ko.md)
 
-![AnimeStage-bureaublad met een Frieren-achtergrond en het AnimeStage-paneel](screenshots/desktop.jpg)
+![AnimeStage-bureaublad met een Frieren-achtergrond en het AnimeStage-paneel](screenshots/nl/desktop.jpg)
 
 ## Functies
 
@@ -22,23 +22,23 @@ Typ een anime in en AnimeStage bouwt het hele bureaublad eromheen: wisselende ac
 
 ### Taakbalk zoals in Windows
 
-![Taakbalk met venstertitels](screenshots/taskbar.png)
+![Taakbalk met venstertitels](screenshots/nl/taskbar.png)
 
 Elk venster krijgt een eigen knop met de titel naast het pictogram – twee Firefox-vensters zijn twee knoppen. Vastgezette programma's blijven waar je ze hebt gezet, en hun vensters openen precies daar. Via **Controlecentrum → Uiterlijk → Taakbalk** kun je de titels verbergen, vensters groeperen of de breedte kiezen (smal / middel / breed).
 
 ### Achtergronden en kleuren
 
-![Drie achtergronden met de kleuren die AnimeStage eruit haalt](screenshots/wallpapers.jpg)
+![Drie achtergronden met de kleuren die AnimeStage eruit haalt](screenshots/nl/wallpapers.jpg)
 
 Elke nieuwe achtergrond brengt zijn eigen kleuren mee: AnimeStage haalt de accent- en achtergrondkleur uit de afbeelding en kleurt paneel, vensters, pictogrammen, terminal, Firefox en VS Code opnieuw in – automatisch elke 2 uur. Het paneel onder in elke afbeelding laat de kleuren van precies die afbeelding zien.
 
 ### Startmenu, agenda en systeembelasting
 
-![AnimeStage: startmenu, agenda en systeembelasting](screenshots/preview.png)
+![AnimeStage: startmenu, agenda en systeembelasting](screenshots/nl/preview.png)
 
 | Controlecentrum – anime en personages | Controlecentrum – achtergrond |
 |---|---|
-| ![Controlecentrum: anime](screenshots/control-anime.png) | ![Controlecentrum: achtergrond](screenshots/control-wallpaper.png) |
+| ![Controlecentrum: anime](screenshots/nl/control-anime.png) | ![Controlecentrum: achtergrond](screenshots/nl/control-wallpaper.png) |
 
 ## Vereisten
 

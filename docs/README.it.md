@@ -5,7 +5,7 @@ Scrivi il nome di un anime e AnimeStage ci costruisce attorno tutto il desktop: 
 
 🌐 [English](../README.md) · [Deutsch](README.de.md) · [日本語](README.ja.md) · [Français](README.fr.md) · [Español](README.es.md) · [Português (BR)](README.pt_BR.md) · **Italiano** · [Polski](README.pl.md) · [Nederlands](README.nl.md) · [Русский](README.ru.md) · [简体中文](README.zh_CN.md) · [繁體中文](README.zh_TW.md) · [한국어](README.ko.md)
 
-![Desktop AnimeStage con uno sfondo di Frieren e il pannello AnimeStage](screenshots/desktop.jpg)
+![Desktop AnimeStage con uno sfondo di Frieren e il pannello AnimeStage](screenshots/it/desktop.jpg)
 
 ## Funzioni
 
@@ -22,23 +22,23 @@ Scrivi il nome di un anime e AnimeStage ci costruisce attorno tutto il desktop: 
 
 ### Barra delle applicazioni come su Windows
 
-![Barra delle applicazioni con i titoli delle finestre](screenshots/taskbar.png)
+![Barra delle applicazioni con i titoli delle finestre](screenshots/it/taskbar.png)
 
 Ogni finestra ha il suo pulsante con il titolo accanto all'icona: due finestre di Firefox, due pulsanti. Le app fissate restano dove le hai messe e le loro finestre si aprono proprio lì. In **Centro di controllo → Aspetto → Barra delle applicazioni** puoi nascondere i titoli, raggruppare le finestre o scegliere la larghezza (stretta / media / larga).
 
 ### Sfondi e colori
 
-![Tre sfondi con i colori che AnimeStage ricava da ciascuno](screenshots/wallpapers.jpg)
+![Tre sfondi con i colori che AnimeStage ricava da ciascuno](screenshots/it/wallpapers.jpg)
 
 Ogni nuovo sfondo porta i suoi colori: AnimeStage ricava dall'immagine il colore d'accento e quello di fondo e ricolora pannello, finestre, icone, terminale, Firefox e VS Code – in automatico ogni 2 ore. Il pannello in basso in ogni immagine mostra i colori di quell'immagine.
 
 ### Menu di avvio, calendario e carico di sistema
 
-![AnimeStage: menu di avvio, calendario e carico di sistema](screenshots/preview.png)
+![AnimeStage: menu di avvio, calendario e carico di sistema](screenshots/it/preview.png)
 
 | Centro di controllo – anime e personaggi | Centro di controllo – sfondo |
 |---|---|
-| ![Centro di controllo: anime](screenshots/control-anime.png) | ![Centro di controllo: sfondo](screenshots/control-wallpaper.png) |
+| ![Centro di controllo: anime](screenshots/it/control-anime.png) | ![Centro di controllo: sfondo](screenshots/it/control-wallpaper.png) |
 
 ## Requisiti
 

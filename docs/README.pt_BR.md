@@ -5,7 +5,7 @@ Digite o nome de um anime e o AnimeStage monta a área de trabalho inteira em vo
 
 🌐 [English](../README.md) · [Deutsch](README.de.md) · [日本語](README.ja.md) · [Français](README.fr.md) · [Español](README.es.md) · **Português (BR)** · [Italiano](README.it.md) · [Polski](README.pl.md) · [Nederlands](README.nl.md) · [Русский](README.ru.md) · [简体中文](README.zh_CN.md) · [繁體中文](README.zh_TW.md) · [한국어](README.ko.md)
 
-![Área de trabalho do AnimeStage com papel de parede de Frieren e o painel do AnimeStage](screenshots/desktop.jpg)
+![Área de trabalho do AnimeStage com papel de parede de Frieren e o painel do AnimeStage](screenshots/pt_BR/desktop.jpg)
 
 ## Recursos
 
@@ -22,23 +22,23 @@ Digite o nome de um anime e o AnimeStage monta a área de trabalho inteira em vo
 
 ### Barra de tarefas como no Windows
 
-![Barra de tarefas com o título das janelas](screenshots/taskbar.png)
+![Barra de tarefas com o título das janelas](screenshots/pt_BR/taskbar.png)
 
 Cada janela ganha seu próprio botão com o título ao lado do ícone — duas janelas do Firefox, dois botões. Os aplicativos fixados ficam onde você os colocou, e as janelas abrem bem ali. Em **Central de controle → Aparência → Barra de tarefas** você pode esconder os títulos, agrupar janelas ou escolher a largura (estreita / média / larga).
 
 ### Papéis de parede e cores
 
-![Três papéis de parede com as cores que o AnimeStage tira de cada um](screenshots/wallpapers.jpg)
+![Três papéis de parede com as cores que o AnimeStage tira de cada um](screenshots/pt_BR/wallpapers.jpg)
 
 Cada papel de parede novo traz as próprias cores: o AnimeStage tira da imagem a cor de destaque e a de fundo e recolore o painel, as janelas, os ícones, o terminal, o Firefox e o VS Code — automaticamente a cada 2 horas. O painel na parte de baixo de cada imagem mostra as cores daquela imagem.
 
 ### Menu iniciar, calendário e uso do sistema
 
-![AnimeStage: menu iniciar, calendário e uso do sistema](screenshots/preview.png)
+![AnimeStage: menu iniciar, calendário e uso do sistema](screenshots/pt_BR/preview.png)
 
 | Central de controle — anime e personagens | Central de controle — papel de parede |
 |---|---|
-| ![Central de controle: anime](screenshots/control-anime.png) | ![Central de controle: papel de parede](screenshots/control-wallpaper.png) |
+| ![Central de controle: anime](screenshots/pt_BR/control-anime.png) | ![Central de controle: papel de parede](screenshots/pt_BR/control-wallpaper.png) |
 
 ## Requisitos
 

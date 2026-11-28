@@ -9,7 +9,8 @@ VER="$(cat "$ROOT/VERSION")"
 OUT="$ROOT/dist"; NAME="AnimeStage-$VER"
 rm -rf "$OUT"; mkdir -p "$OUT/$NAME"
 tar -C "$ROOT" --exclude=./.git --exclude=./build --exclude=./dist --exclude='__pycache__' \
-    --exclude='*.pyc' -cf - . | tar -C "$OUT/$NAME" -xf -
+    --exclude='*.pyc' --exclude='./docs/screenshots/[a-z][a-z]' --exclude='./docs/screenshots/[a-z][a-z]_[A-Z][A-Z]' \
+    -cf - . | tar -C "$OUT/$NAME" -xf -
 (cd "$OUT" && zip -qr -X "AnimeStage.zip" "$NAME")   # zip keeps the executable bits
 cp "$ROOT/get.sh" "$OUT/get.sh"
 rm -rf "${OUT:?}/$NAME"
