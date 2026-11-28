@@ -1154,10 +1154,10 @@ def season_of(when=None, ahead=0):
     return SEASONS[i % 4], when.year + i // 4
 
 
-def anime_discover(kind="season", limit=12):
+def anime_discover(kind="season", limit=20):
     """Most popular anime of this season / next season / all time (like AniChart).
     Cached for 6 hours so the Control Center opens fast."""
-    cache = os.path.join(XDG_CACHE, "animestage", f"discover-{kind}.json")
+    cache = os.path.join(XDG_CACHE, "animestage", f"discover-{kind}-{limit}.json")
     try:
         if time.time() - os.path.getmtime(cache) < 6 * 3600:
             return json.load(open(cache, encoding="utf-8"))
@@ -1923,25 +1923,25 @@ def write_terminal_files(cfg):
                 return out.rstrip() + "…"
             out, used = out + ch, used + w
         return out
-    head = clip(an.get("native") or an.get("title") or "AnimeStage", 18)
-    sub = clip(an.get("title") or "", max(0, 34 - min(18, len(head) * 2) - 5)) if an.get("native") else ""
+    # the Japanese title alone (English/romaji only if there is none)
+    head = clip(an.get("native") or an.get("title") or "AnimeStage", 34)
     ff = {
         "$schema": "https://github.com/fastfetch-cli/fastfetch/raw/dev/doc/json_schema.json",
         "logo": {"padding": {"top": 0, "left": 1, "right": 3}},
         "display": {"separator": "  ", "color": {"keys": acc, "title": acc2}, "key": {"width": 11}},
         "modules": [
             "break",
-            {"type": "custom", "format": f"{esc}1;{acc}m{head}{esc}0m  {esc}{mut}m·  {sub}{esc}0m"},
+            {"type": "custom", "format": f"{esc}1;{acc}m{head}{esc}0m"},
             {"type": "custom", "format": f"{esc}{acc2}m{'─' * 34}{esc}0m"},
-            {"type": "os", "key": "♪ OS", "format": "{pretty-name}"},
-            {"type": "kernel", "key": "♪ Kernel", "format": "{release}"},
-            {"type": "uptime", "key": "♪ Uptime"},
-            {"type": "de", "key": "♪ Desktop", "format": "{pretty-name} {version}"},
-            {"type": "cpu", "key": "♪ CPU", "format": "{name}"},
-            {"type": "gpu", "key": "♪ GPU", "format": "{name}"},
-            {"type": "memory", "key": "♪ RAM"},
-            {"type": "disk", "key": "♪ Disk", "folders": os.path.realpath(HOME)},
-            {"type": "media", "key": "♫ " + _("Musik"), "format": "{artist} – {title}"},
+            {"type": "os", "key": "▸ OS", "format": "{pretty-name}"},
+            {"type": "kernel", "key": "▸ Kernel", "format": "{release}"},
+            {"type": "uptime", "key": "▸ Uptime"},
+            {"type": "de", "key": "▸ Desktop", "format": "{pretty-name} {version}"},
+            {"type": "cpu", "key": "▸ CPU", "format": "{name}"},
+            {"type": "gpu", "key": "▸ GPU", "format": "{name}"},
+            {"type": "memory", "key": "▸ RAM"},
+            {"type": "disk", "key": "▸ Disk", "folders": os.path.realpath(HOME)},
+            {"type": "media", "key": "▸ " + _("Musik"), "format": "{artist} – {title}"},
             "break",
             {"type": "colors", "symbol": "circle", "paddingLeft": 2},
         ],
@@ -1965,7 +1965,7 @@ def write_terminal_files(cfg):
         "[git_branch]", 'symbol = " "', f'style = "{a2}"', 'format = "[$symbol$branch]($style) "', "",
         "[git_status]", f'style = "{ne}"', "",
         "[cmd_duration]", "min_time = 2000", f'style = "{mu}"', 'format = "[⏱ $duration]($style) "', "",
-        "[character]", f'success_symbol = "[♪](bold {a})"', f'error_symbol = "[♪](bold {bad})"', "",
+        "[character]", f'success_symbol = "[❯](bold {a})"', f'error_symbol = "[❯](bold {bad})"', "",
         "[python]", f'style = "{mu}"', "[nodejs]", f'style = "{mu}"', "[rust]", f'style = "{mu}"', "",
     ])
     write_atomic(STARSHIP_CFG, star)

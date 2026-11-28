@@ -386,7 +386,7 @@ PlasmoidItem {
                 spacing: 2
                 Item {
                     Layout.fillWidth: true
-                    Layout.preferredHeight: win.u * 9.6
+                    Layout.preferredHeight: card.width * 1.28
                     Image {
                         anchors.fill: parent
                         source: card.item.cover || ""
@@ -735,13 +735,24 @@ PlasmoidItem {
                                         : root.discover.season ? vc.tr("Die beliebtesten Animes der Saison %1 %2 auf AniList (wie bei AniChart). Ein Klick richtet den Anime ein.", [root.seasonName(root.discover.season), root.discover.year])
                                         : vc.tr("Die beliebtesten Animes aller Zeiten auf AniList. Ein Klick richtet den Anime ein.")
                                 }
-                                Flow {
+                                // only complete rows (at most 3), cards stretched to the full width
+                                Grid {
+                                    id: dgrid
                                     Layout.fillWidth: true
                                     spacing: win.u * 0.5
                                     opacity: root.discoverLoading ? 0.4 : 1
+                                    readonly property var all: root.discover.items || []
+                                    columns: Math.max(2, Math.floor((width + spacing) / (win.u * 7.5 + spacing)))
+                                    readonly property int rows: Math.min(3, Math.max(1, Math.floor(all.length / columns)))
+                                    readonly property real cellW: (width - spacing * (columns - 1)) / columns
                                     Repeater {
-                                        model: root.discover.items || []
-                                        AnimeCard { required property var modelData; item: modelData }
+                                        model: dgrid.all.slice(0, Math.min(dgrid.all.length, dgrid.columns * dgrid.rows))
+                                        AnimeCard {
+                                            required property var modelData
+                                            item: modelData
+                                            width: dgrid.cellW
+                                            height: dgrid.cellW * 1.8
+                                        }
                                     }
                                 }
                             }
