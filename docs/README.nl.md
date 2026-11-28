@@ -9,7 +9,7 @@ Typ een anime in en AnimeStage bouwt het hele bureaublad eromheen: wisselende ac
 
 ## Functies
 
-- **Elke anime** – zoeken via AniList; titel, banner en personages (met leeftijd) worden vanzelf opgehaald.
+- **Elke anime** – zoeken via AniList; titel, banner en personages (met leeftijd) worden vanzelf opgehaald. Geen idee? Het Controlecentrum toont de populairste anime van dit seizoen, het volgende seizoen en aller tijden (zoals AniChart).
 - **Wisselende achtergronden** – elke 2 uur (instelbaar) nieuwe afbeeldingen van Konachan, passend bij personage, filter en sfeer. Bewaar je favorieten en zet de rest weg.
 - **Meerdere schermen** – elk scherm krijgt een eigen achtergrond uit je anime (staande schermen bij voorkeur staande afbeeldingen). Liever overal dezelfde afbeelding? Dat wijzig je in **Controlecentrum → Achtergrond → Meerdere schermen**.
 - **Kleuren volgen de achtergrond** – uit elke nieuwe afbeelding worden de accentkleuren gehaald voor Plasma, vensterdecoraties, mappictogrammen (Papirus), terminal, Firefox en VS Code.
@@ -122,6 +122,7 @@ Je kunt ook **alleen vrouwelijke personages** laten tonen (Controlecentrum → A
 
 ```bash
 animestage search frieren            # zoeken op AniList
+animestage discover season           # populaire anime: dit seizoen / volgend / aller tijden
 animestage anime 154587 --apply      # een anime gebruiken
 animestage wall next | fav | ban     # volgende achtergrond, als favoriet bewaren, nooit meer tonen
 animestage set wallswitch.minutes 60 # wisselinterval

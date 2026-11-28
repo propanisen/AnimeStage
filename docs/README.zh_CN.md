@@ -9,7 +9,7 @@
 
 ## 功能
 
-- **什么动漫都行**：通过 AniList 搜索，标题、横幅和角色（含年龄）都会自动获取。
+- **什么动漫都行**：通过 AniList 搜索，标题、横幅和角色（含年龄）都会自动获取。没有头绪？控制中心会显示本季、下一季和历年最受欢迎的动漫（与 AniChart 相同）。
 - **自动轮换壁纸**：每 2 小时（可调）从 Konachan 获取新图片，可按角色、过滤和氛围挑选。喜欢的可以收藏，不喜欢的可以排除。
 - **多个屏幕**：每个屏幕都会显示你的动漫中不同的壁纸（竖屏优先使用竖版图片）。想让所有屏幕显示同一张？在 **控制中心 → 壁纸 → 多个屏幕** 中切换。
 - **配色跟着壁纸走**：从每张新图片中提取强调色，应用到 Plasma、窗口装饰、文件夹图标（Papirus）、终端、Firefox 和 VS Code。
@@ -122,6 +122,7 @@ AnimeStage **默认是全年龄的**（过滤为“严格”）。
 
 ```bash
 animestage search frieren            # 在 AniList 搜索
+animestage discover season           # 热门动漫：本季／下一季／历年
 animestage anime 154587 --apply      # 使用某部动漫
 animestage wall next | fav | ban     # 下一张壁纸 / 收藏 / 不再显示
 animestage set wallswitch.minutes 60 # 轮换间隔

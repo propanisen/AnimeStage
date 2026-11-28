@@ -9,7 +9,7 @@ Tapez le nom d'un anime : AnimeStage habille tout le bureau autour de lui – f
 
 ## Fonctionnalités
 
-- **N'importe quel anime** – recherche via AniList ; titre, bannière et personnages (avec leur âge) sont récupérés automatiquement.
+- **N'importe quel anime** – recherche via AniList ; titre, bannière et personnages (avec leur âge) sont récupérés automatiquement. Pas d'idée ? Le Centre de contrôle affiche les animes les plus populaires de la saison, de la saison prochaine et de tous les temps (comme AniChart).
 - **Des fonds d'écran qui changent** – de nouvelles images de Konachan toutes les 2 heures (réglable), selon le personnage, le filtre et l'ambiance. Gardez vos préférées, écartez les autres.
 - **Plusieurs écrans** – chaque écran reçoit son propre fond d'écran tiré de votre anime (les écrans en mode portrait privilégient les images verticales). Vous préférez la même image partout ? Changez-le dans **Centre de contrôle → Fond d'écran → Plusieurs écrans**.
 - **Des couleurs qui suivent le fond d'écran** – les couleurs d'accent de chaque nouvelle image sont appliquées à Plasma, aux décorations de fenêtres, aux icônes de dossiers (Papirus), au terminal, à Firefox et à VS Code.
@@ -122,6 +122,7 @@ Vous pouvez aussi n'afficher **que des personnages féminins** (Centre de contr�
 
 ```bash
 animestage search frieren            # chercher sur AniList
+animestage discover season           # animes populaires : saison / prochaine / de tous les temps
 animestage anime 154587 --apply      # utiliser un anime
 animestage wall next | fav | ban     # fond suivant, garder en favori, ne plus jamais afficher
 animestage set wallswitch.minutes 60 # intervalle de changement

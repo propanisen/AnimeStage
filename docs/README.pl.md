@@ -9,7 +9,7 @@ Wpisz tytuł anime, a AnimeStage dopasuje do niego cały pulpit: zmieniające si
 
 ## Możliwości
 
-- **Dowolne anime** – wyszukiwanie w AniList; tytuł, baner i postacie (z wiekiem) pobierają się same.
+- **Dowolne anime** – wyszukiwanie w AniList; tytuł, baner i postacie (z wiekiem) pobierają się same. Nie wiesz, co wybrać? Centrum sterowania pokazuje najpopularniejsze anime tego i następnego sezonu oraz wszech czasów (jak AniChart).
 - **Zmieniające się tapety** – nowe obrazy z Konachan co 2 godziny (można zmienić), dobrane do postaci, filtra i nastroju. Ulubione możesz zapisać, a nietrafione odrzucić.
 - **Kilka ekranów** – każdy ekran dostaje własną tapetę z twojego anime (ekrany ustawione pionowo w miarę możliwości obrazy pionowe). Wolisz ten sam obraz wszędzie? Zmienisz to w **Centrum sterowania → Tapeta → Kilka ekranów**.
 - **Kolory podążają za tapetą** – z każdego nowego obrazu brane są kolory akcentu dla Plasmy, dekoracji okien, ikon folderów (Papirus), terminala, Firefoksa i VS Code.
@@ -122,6 +122,7 @@ Możesz też pokazywać **tylko postacie kobiece** (Centrum sterowania → Anime
 
 ```bash
 animestage search frieren            # szukaj w AniList
+animestage discover season           # popularne anime: ten sezon / następny / wszech czasów
 animestage anime 154587 --apply      # użyj wybranego anime
 animestage wall next | fav | ban     # następna tapeta, zapisz w ulubionych, nigdy więcej nie pokazuj
 animestage set wallswitch.minutes 60 # odstęp między zmianami

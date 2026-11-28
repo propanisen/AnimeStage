@@ -24,6 +24,10 @@ PlasmoidItem {
     property var wall: ({})
     property var wallItems: []
     property var results: []
+    // "Discover" gallery (like AniChart): season | next | popular
+    property string discoverKind: "season"
+    property var discover: ({ items: [] })
+    property bool discoverLoading: false
     property var themed: ({})
     property var updateInfo: ({})
     property var sourceInfo: ({ "current": {}, "options": { "wallpaper": [], "cutouts": [] } })
@@ -65,6 +69,20 @@ PlasmoidItem {
 
     function refreshImages() { vc.run(["images", "--json"], "cc-list"); }
     function refreshBackups() { vc.run(["backups"], "cc-backups"); }
+    function refreshDiscover(kind) {
+        discoverKind = kind;
+        discoverLoading = true;
+        vc.run(["discover", kind], "discover");
+    }
+    function selectAnime(item) {
+        overlayTitle = item.title;
+        overlayCover = item.cover || "";
+        cli(["anime", String(item.id), "--apply"], vc.tr("%1 wird eingerichtet (Figuren, Bilder, Farben)", [item.title]));
+        results = [];
+    }
+    function seasonName(s) {
+        return { WINTER: vc.tr("Winter"), SPRING: vc.tr("Frühling"), SUMMER: vc.tr("Sommer"), FALL: vc.tr("Herbst") }[s] || "";
+    }
     function refreshSources() { vc.run(["source", "list"], "sourcelist"); }
     function refreshUpdate() { vc.run(["update", "status"], "updstatus"); }
     function refreshThemed() { vc.run(["themed", "status"], "themedstatus"); }
@@ -93,6 +111,11 @@ PlasmoidItem {
             }
             if (tag === "progress") {
                 try { root.prog = JSON.parse(stdout); } catch (e) {}
+                return;
+            }
+            if (tag === "discover") {
+                root.discoverLoading = false;
+                try { root.discover = JSON.parse(stdout); } catch (e) { root.discover = ({ items: [], error: true }); }
                 return;
             }
             if (tag === "updstatus") {
@@ -136,6 +159,7 @@ PlasmoidItem {
         refreshThemed();
         refreshSources();
         refreshUpdate();
+        refreshDiscover("season");
     }
 
     compactRepresentation: Kirigami.Icon {
@@ -347,6 +371,54 @@ PlasmoidItem {
             }
         }
 
+        component AnimeCard: Rectangle {
+            id: card
+            property var item: ({})
+            width: win.u * 7.5
+            height: win.u * 13.5
+            radius: win.u * 0.5
+            color: cardMouse.containsMouse ? vc.alpha(vc.accent, 0.15) : vc.surface
+            border.width: 1
+            border.color: cardMouse.containsMouse ? vc.accent : vc.alpha(vc.text, 0.08)
+            ColumnLayout {
+                anchors.fill: parent
+                anchors.margins: win.u * 0.35
+                spacing: 2
+                Item {
+                    Layout.fillWidth: true
+                    Layout.preferredHeight: win.u * 9.6
+                    Image {
+                        anchors.fill: parent
+                        source: card.item.cover || ""
+                        fillMode: Image.PreserveAspectCrop
+                        asynchronous: true
+                        clip: true
+                    }
+                    Rectangle {
+                        visible: !!card.item.score
+                        anchors.right: parent.right
+                        anchors.top: parent.top
+                        anchors.margins: win.u * 0.25
+                        width: scoreText.implicitWidth + win.u * 0.6
+                        height: scoreText.implicitHeight + win.u * 0.2
+                        radius: height / 2
+                        color: vc.alpha(vc.bg, 0.8)
+                        Stage.StageText { id: scoreText; stage: vc; anchors.centerIn: parent; text: "★ " + card.item.score + "%"; font.pixelSize: win.u * 0.55; color: vc.accent }
+                    }
+                }
+                Stage.StageText { stage: vc; text: card.item.title || ""; font.pixelSize: win.u * 0.68; font.weight: Font.Bold; Layout.fillWidth: true; wrapMode: Text.Wrap; maximumLineCount: 2; elide: Text.ElideRight }
+                Stage.StageText { stage: vc; text: [card.item.format, card.item.year].filter(x => x).join(" · "); color: vc.muted; font.pixelSize: win.u * 0.58; Layout.fillWidth: true }
+            }
+            MouseArea {
+                id: cardMouse
+                anchors.fill: parent
+                hoverEnabled: true
+                cursorShape: Qt.PointingHandCursor
+                enabled: !root.busy
+                onClicked: root.selectAnime(card.item)
+            }
+        }
+
         component Check: QQC2.CheckBox {
             id: chk
             property string path
@@ -509,43 +581,7 @@ PlasmoidItem {
                                 visible: root.results.length > 0
                                 Repeater {
                                     model: root.results
-                                    Rectangle {
-                                        required property var modelData
-                                        width: win.u * 7.5
-                                        height: win.u * 13.5
-                                        radius: win.u * 0.5
-                                        color: resMouse.containsMouse ? vc.alpha(vc.accent, 0.15) : vc.surface
-                                        border.width: 1
-                                        border.color: resMouse.containsMouse ? vc.accent : vc.alpha(vc.text, 0.08)
-                                        ColumnLayout {
-                                            anchors.fill: parent
-                                            anchors.margins: win.u * 0.35
-                                            spacing: 2
-                                            Image {
-                                                Layout.fillWidth: true
-                                                Layout.preferredHeight: win.u * 9.6
-                                                source: modelData.cover || ""
-                                                fillMode: Image.PreserveAspectCrop
-                                                asynchronous: true
-                                                clip: true
-                                            }
-                                            Stage.StageText { stage: vc; text: modelData.title; font.pixelSize: win.u * 0.68; font.weight: Font.Bold; Layout.fillWidth: true; wrapMode: Text.Wrap; maximumLineCount: 2 }
-                                            Stage.StageText { stage: vc; text: [modelData.format, modelData.year].filter(x => x).join(" · "); color: vc.muted; font.pixelSize: win.u * 0.58; Layout.fillWidth: true }
-                                        }
-                                        MouseArea {
-                                            id: resMouse
-                                            anchors.fill: parent
-                                            hoverEnabled: true
-                                            cursorShape: Qt.PointingHandCursor
-                                            enabled: !root.busy
-                                            onClicked: {
-                                                root.overlayTitle = modelData.title;
-                                                root.overlayCover = modelData.cover || "";
-                                                root.cli(["anime", String(modelData.id), "--apply"], vc.tr("%1 wird eingerichtet (Figuren, Bilder, Farben)", [modelData.title]));
-                                                root.results = [];
-                                            }
-                                        }
-                                    }
+                                    AnimeCard { required property var modelData; item: modelData }
                                 }
                             }
 
@@ -672,6 +708,44 @@ PlasmoidItem {
                                 enabled: !root.busy
                                 onClicked: root.cli(["wall", "next"], vc.tr("Suche Wallpaper"))
                             }
+
+                            // ---- discover (like AniChart)
+                            ColumnLayout {
+                                Layout.fillWidth: true
+                                visible: root.results.length === 0
+                                spacing: win.u * 0.5
+                                RowLayout {
+                                    Layout.fillWidth: true
+                                    spacing: win.u * 0.4
+                                    Stage.StageText {
+                                        stage: vc
+                                        text: vc.tr("Entdecken")
+                                        font.pixelSize: win.u * 0.95
+                                        font.weight: Font.Bold
+                                        Layout.rightMargin: win.u * 0.4
+                                    }
+                                    Pill { text: vc.tr("Diese Saison"); active: root.discoverKind === "season"; onClicked: root.refreshDiscover("season") }
+                                    Pill { text: vc.tr("Nächste Saison"); active: root.discoverKind === "next"; onClicked: root.refreshDiscover("next") }
+                                    Pill { text: vc.tr("Beliebt aller Zeiten"); active: root.discoverKind === "popular"; onClicked: root.refreshDiscover("popular") }
+                                    Item { Layout.fillWidth: true }
+                                }
+                                Hint {
+                                    text: root.discoverLoading ? vc.tr("Lade die Liste von AniList …")
+                                        : root.discover.error || !(root.discover.items || []).length ? vc.tr("Die Liste konnte nicht geladen werden – Internet?")
+                                        : root.discover.season ? vc.tr("Die beliebtesten Animes der Saison %1 %2 auf AniList (wie bei AniChart). Ein Klick richtet den Anime ein.", [root.seasonName(root.discover.season), root.discover.year])
+                                        : vc.tr("Die beliebtesten Animes aller Zeiten auf AniList. Ein Klick richtet den Anime ein.")
+                                }
+                                Flow {
+                                    Layout.fillWidth: true
+                                    spacing: win.u * 0.5
+                                    opacity: root.discoverLoading ? 0.4 : 1
+                                    Repeater {
+                                        model: root.discover.items || []
+                                        AnimeCard { required property var modelData; item: modelData }
+                                    }
+                                }
+                            }
+
                         }
                     }
 

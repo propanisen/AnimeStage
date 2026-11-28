@@ -9,7 +9,7 @@
 
 ## 功能
 
-- **哪部動畫都可以**：透過 AniList 搜尋，標題、橫幅和角色（含年齡）都會自動取得。
+- **哪部動畫都可以**：透過 AniList 搜尋，標題、橫幅和角色（含年齡）都會自動取得。沒有頭緒？控制中心會顯示本季、下一季和歷年最受歡迎的動畫（與 AniChart 相同）。
 - **自動輪播桌布**：每 2 小時（可調整）從 Konachan 取得新圖片，可依角色、篩選和氛圍挑選。喜歡的可以加入我的最愛，不喜歡的可以排除。
 - **多個螢幕**：每個螢幕都會顯示你的動畫中不同的桌布（直立螢幕優先使用直式圖片）。想讓所有螢幕顯示同一張？在 **控制中心 → 桌布 → 多個螢幕** 中切換。
 - **配色跟著桌布走**：從每張新圖片擷取強調色，套用到 Plasma、視窗裝飾、資料夾圖示（Papirus）、終端機、Firefox 和 VS Code。
@@ -122,6 +122,7 @@ AnimeStage **預設為普遍級**（篩選為「嚴格」）。
 
 ```bash
 animestage search frieren            # 在 AniList 搜尋
+animestage discover season           # 熱門動畫：本季／下一季／歷年
 animestage anime 154587 --apply      # 使用某部動畫
 animestage wall next | fav | ban     # 下一張桌布／加入我的最愛／不再顯示
 animestage set wallswitch.minutes 60 # 輪播間隔

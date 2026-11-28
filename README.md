@@ -9,7 +9,7 @@ Type in an anime – AnimeStage builds the whole desktop around it: rotating wal
 
 ## Features
 
-- **Pick any anime** – search via AniList; title, banner and characters (with age) are loaded automatically.
+- **Pick any anime** – search via AniList; title, banner and characters (with age) are loaded automatically. No idea what to watch? The Control Center shows the most popular anime of this season, next season and all time (like AniChart).
 - **Wallpapers that rotate** – new images from Konachan every 2 hours (adjustable), per character, filter and mood. Save favorites or ban images.
 - **Multiple screens** – every screen gets its own wallpaper from your anime (screens rotated to portrait prefer portrait images). Prefer the same image everywhere? Switch it in **Control Center → Wallpaper → Multiple screens**.
 - **Colors follow the wallpaper** – accent colors are taken from every new image and applied to Plasma, window decorations, icons (Papirus folders), terminal, Firefox and VS Code.
@@ -122,6 +122,7 @@ You can also show **female characters only** (Control Center → Anime).
 
 ```bash
 animestage search frieren            # AniList search
+animestage discover season           # popular anime: this season / next / all time
 animestage anime 154587 --apply      # use an anime
 animestage wall next | fav | ban     # next wallpaper, save as favorite, never show again
 animestage set wallswitch.minutes 60 # rotation interval

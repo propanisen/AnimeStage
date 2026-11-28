@@ -9,7 +9,7 @@ Scrivi il nome di un anime e AnimeStage ci costruisce attorno tutto il desktop: 
 
 ## Funzioni
 
-- **Qualsiasi anime** – ricerca tramite AniList; titolo, banner e personaggi (con l'età) arrivano da soli.
+- **Qualsiasi anime** – ricerca tramite AniList; titolo, banner e personaggi (con l'età) arrivano da soli. Non sai cosa scegliere? Il Centro di controllo mostra gli anime più popolari di questa stagione, della prossima e di sempre (come AniChart).
 - **Sfondi che cambiano** – nuove immagini da Konachan ogni 2 ore (regolabile), in base a personaggio, filtro e atmosfera. Tieni le preferite, scarta quelle che non ti piacciono.
 - **Più schermi** – ogni schermo riceve il suo sfondo del tuo anime (gli schermi in verticale preferiscono immagini verticali). Preferisci la stessa immagine ovunque? Cambialo in **Centro di controllo → Sfondo → Più schermi**.
 - **I colori seguono lo sfondo** – da ogni nuova immagine vengono presi i colori d'accento per Plasma, le decorazioni delle finestre, le icone delle cartelle (Papirus), il terminale, Firefox e VS Code.
@@ -122,6 +122,7 @@ Puoi anche mostrare **solo personaggi femminili** (Centro di controllo → Anime
 
 ```bash
 animestage search frieren            # cerca su AniList
+animestage discover season           # anime popolari: questa stagione / prossima / di sempre
 animestage anime 154587 --apply      # usa un anime
 animestage wall next | fav | ban     # sfondo successivo, tieni tra i preferiti, non mostrare più
 animestage set wallswitch.minutes 60 # intervallo di cambio

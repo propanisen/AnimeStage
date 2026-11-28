@@ -9,7 +9,7 @@ Escribe el nombre de un anime y AnimeStage viste todo el escritorio a su alreded
 
 ## Funciones
 
-- **Cualquier anime:** búsqueda en AniList; el título, el banner y los personajes (con su edad) se cargan solos.
+- **Cualquier anime:** búsqueda en AniList; el título, el banner y los personajes (con su edad) se cargan solos. ¿No sabes cuál elegir? El Centro de control muestra los animes más populares de esta temporada, de la próxima y de todos los tiempos (como AniChart).
 - **Fondos que cambian:** imágenes nuevas de Konachan cada 2 horas (ajustable), según personaje, filtro y ambiente. Guarda tus favoritas y descarta las que no te gusten.
 - **Varias pantallas:** cada pantalla recibe su propio fondo de tu anime (las pantallas en vertical prefieren imágenes verticales). ¿Prefieres la misma imagen en todas? Cámbialo en **Centro de control → Fondo → Varias pantallas**.
 - **Los colores siguen al fondo:** de cada imagen nueva se sacan los colores de acento para Plasma, la decoración de ventanas, los iconos de carpeta (Papirus), el terminal, Firefox y VS Code.
@@ -122,6 +122,7 @@ También puedes mostrar **solo personajes femeninos** (Centro de control → Ani
 
 ```bash
 animestage search frieren            # buscar en AniList
+animestage discover season           # animes populares: esta temporada / próxima / de siempre
 animestage anime 154587 --apply      # usar un anime
 animestage wall next | fav | ban     # siguiente fondo, guardar como favorito, no volver a mostrar
 animestage set wallswitch.minutes 60 # intervalo de cambio

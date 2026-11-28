@@ -1144,6 +1144,46 @@ def anime_search(text):
     return out
 
 
+SEASONS = ["WINTER", "SPRING", "SUMMER", "FALL"]   # AniList: Jan–Mar, Apr–Jun, Jul–Sep, Oct–Dec
+
+
+def season_of(when=None, ahead=0):
+    """(season, year) for a date; ahead=1 → the following season."""
+    when = when or datetime.date.today()
+    i = (when.month - 1) // 3 + ahead
+    return SEASONS[i % 4], when.year + i // 4
+
+
+def anime_discover(kind="season", limit=12):
+    """Most popular anime of this season / next season / all time (like AniChart).
+    Cached for 6 hours so the Control Center opens fast."""
+    cache = os.path.join(XDG_CACHE, "animestage", f"discover-{kind}.json")
+    try:
+        if time.time() - os.path.getmtime(cache) < 6 * 3600:
+            return json.load(open(cache, encoding="utf-8"))
+    except (OSError, ValueError):
+        pass
+    fields = "id title{romaji english native} season seasonYear format episodes coverImage{large color} averageScore"
+    if kind == "popular":
+        q = """query($n:Int){Page(perPage:$n){media(type:ANIME,sort:POPULARITY_DESC,isAdult:false){%s}}}""" % fields
+        variables = {"n": limit}
+    else:
+        season, year = season_of(ahead=1 if kind == "next" else 0)
+        q = """query($n:Int,$s:MediaSeason,$y:Int){Page(perPage:$n){media(type:ANIME,season:$s,seasonYear:$y,
+            sort:POPULARITY_DESC,isAdult:false){%s}}}""" % fields
+        variables = {"n": limit, "s": season, "y": year}
+    out = []
+    for m in anilist(q, variables)["Page"]["media"]:
+        out.append({"id": m["id"], "title": m["title"]["english"] or m["title"]["romaji"],
+                    "romaji": m["title"]["romaji"], "native": m["title"]["native"] or "",
+                    "year": m["seasonYear"], "season": m["season"] or "", "format": m["format"],
+                    "episodes": m["episodes"], "cover": m["coverImage"]["large"],
+                    "color": m["coverImage"]["color"], "score": m["averageScore"]})
+    if out:
+        write_atomic(cache, json.dumps(out, ensure_ascii=False))
+    return out
+
+
 def parse_age(text):
     """AniList age → (min, max) or None. "15-" → (15, None), "Late 20s" → (20, 29), "29" → (29, 29)."""
     if not text:
@@ -4145,6 +4185,8 @@ def main(argv=None):
     s.add_argument("path")
     s.add_argument("value")
     s.add_argument("--apply", nargs="*", help="apply these steps afterwards")
+    dc = sub.add_parser("discover", help="popular anime: discover season|next|popular (JSON, like AniChart)")
+    dc.add_argument("kind", nargs="?", default="season")
     se = sub.add_parser("search", help="search anime on AniList (JSON)")
     se.add_argument("text", nargs="+")
     an = sub.add_parser("anime", help="use an anime: anime ANILIST-ID [--apply]")
@@ -4234,6 +4276,11 @@ def main(argv=None):
             wall_timer(cfg, True)
         if args.apply is not None:
             cmd_apply(cfg, args.apply)
+    elif args.cmd == "discover":
+        kind = args.kind if args.kind in ("season", "next", "popular") else "season"
+        season, year = season_of(ahead=1 if kind == "next" else 0)
+        print(json.dumps({"kind": kind, "season": season if kind != "popular" else "", "year": year if kind != "popular" else 0,
+                          "items": anime_discover(kind)}, ensure_ascii=False))
     elif args.cmd == "search":
         print(json.dumps(anime_search(" ".join(args.text)), ensure_ascii=False))
     elif args.cmd == "anime":

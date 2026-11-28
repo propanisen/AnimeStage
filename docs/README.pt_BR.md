@@ -9,7 +9,7 @@ Digite o nome de um anime e o AnimeStage monta a área de trabalho inteira em vo
 
 ## Recursos
 
-- **Qualquer anime** — busca pelo AniList; título, banner e personagens (com idade) vêm automaticamente.
+- **Qualquer anime** — busca pelo AniList; título, banner e personagens (com idade) vêm automaticamente. Sem ideia? A Central de controle mostra os animes mais populares desta temporada, da próxima e de todos os tempos (como o AniChart).
 - **Papéis de parede que trocam** — imagens novas do Konachan a cada 2 horas (ajustável), por personagem, filtro e clima. Guarde as favoritas e descarte as que não curtir.
 - **Várias telas** — cada tela recebe seu próprio papel de parede do seu anime (telas na vertical preferem imagens em retrato). Prefere a mesma imagem em todas? Mude em **Central de controle → Papel de parede → Várias telas**.
 - **Cores que seguem o papel de parede** — as cores de destaque de cada imagem nova vão para o Plasma, a decoração das janelas, os ícones de pasta (Papirus), o terminal, o Firefox e o VS Code.
@@ -122,6 +122,7 @@ Você também pode mostrar **só personagens femininas** (Central de controle �
 
 ```bash
 animestage search frieren            # buscar no AniList
+animestage discover season           # animes populares: esta temporada / próxima / de todos os tempos
 animestage anime 154587 --apply      # usar um anime
 animestage wall next | fav | ban     # próximo papel de parede, guardar como favorito, nunca mais mostrar
 animestage set wallswitch.minutes 60 # intervalo de troca

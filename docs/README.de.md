@@ -9,7 +9,7 @@ Du gibst einen Anime ein, und AnimeStage gestaltet den ganzen Desktop passend da
 
 ## Funktionen
 
-- **Beliebiger Anime:** Du suchst deinen Anime über AniList. Titel, Banner und Figuren samt Alter holt AnimeStage automatisch.
+- **Beliebiger Anime:** Du suchst deinen Anime über AniList. Titel, Banner und Figuren samt Alter holt AnimeStage automatisch. Keine Idee? Das Kontrollzentrum zeigt dir die beliebtesten Animes dieser und der nächsten Saison sowie aller Zeiten (wie bei AniChart).
 - **Wechselnde Hintergründe:** Alle zwei Stunden (einstellbar) kommt ein neues Bild von Konachan, passend zu Figur, Filter und Stimmung. Bilder, die dir gefallen, speicherst du als Favoriten; alle anderen kannst du aussortieren.
 - **Mehrere Bildschirme:** Jeder Bildschirm bekommt sein eigenes Bild aus deinem Anime, hochkant gedrehte Bildschirme bevorzugt im Hochformat. Wenn du lieber überall dasselbe Bild möchtest, stellst du das unter **Kontrollzentrum → Hintergrund → Mehrere Bildschirme** um.
 - **Farben passend zum Hintergrund:** AnimeStage übernimmt die Farben jedes neuen Bildes für Plasma, Fensterrahmen, Ordnersymbole (Papirus), Terminal, Firefox und VS Code.
@@ -122,6 +122,7 @@ Wenn du möchtest, zeigt AnimeStage **nur weibliche Figuren** an (Kontrollzentru
 
 ```bash
 animestage search frieren            # auf AniList suchen
+animestage discover season           # beliebte Animes: diese Saison / nächste / aller Zeiten
 animestage anime 154587 --apply      # Anime übernehmen
 animestage wall next | fav | ban     # nächster Hintergrund, als Favorit speichern, nie wieder zeigen
 animestage set wallswitch.minutes 60 # Wechselintervall in Minuten
